@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orvane Bank · VIGIL live demo</title>
+<style>
+  :root{
+    --bg:#fff; --fg:#262626; --muted:#595959; --line:#d9d9d9; --soft:#f5f5f3;
+    --green:#3f8f6b; --green-t:#e3f1ea; --violet:#6a5db8; --violet-t:#ece9f7; --coral:#d9645a; --coral-t:#f9e4e1;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "Open Sans",system-ui,sans-serif}
+  header{padding:18px 28px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+  header h1{margin:0;font:700 20px Roboto,system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase}
+  header span{color:var(--muted);font-size:13px}
+  main{display:grid;grid-template-columns:minmax(300px,380px) minmax(320px,1fr);gap:32px;padding:28px;max-width:1100px;margin:0 auto}
+  @media(max-width:820px){main{grid-template-columns:1fr}}
+  /* phone */
+  .phone{width:100%;max-width:360px;margin:0 auto;border:10px solid #1f1f1f;border-radius:36px;background:#fff;overflow:hidden;min-height:640px;display:flex;flex-direction:column}
+  .bar{background:var(--green);color:#fff;padding:14px 18px;font-weight:700}
+  .scr{padding:18px;flex:1;display:flex;flex-direction:column;gap:12px}
+  .scr h2{margin:0;font-size:18px}
+  .scr p{margin:0;color:var(--muted);font-size:13.5px}
+  .card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft)}
+  label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
+  input[type=text],input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;padding:10px 14px;color:var(--fg)}
+  button.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+  button.violet{background:var(--violet);border-color:var(--violet);color:#fff;font-weight:700}
+  button.danger{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:700}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .row{display:flex;gap:8px}.row>*{flex:1}
+  .note-yellow{background:var(--violet-t);border:1px solid #b9b0e2;border-radius:12px;padding:12px 14px}
+  .note-red{background:var(--coral-t);border:1px solid #e8b3ad;border-radius:12px;padding:12px 14px}
+  .note-green{background:var(--green-t);border:1px solid #b7dcc9;border-radius:12px;padding:12px 14px}
+  .muted{color:var(--muted)} .small{font-size:12.5px}
+  /* panel */
+  .panel h3{margin:0 0 8px;font:700 14px Roboto,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
+  .box{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
+  .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .layer{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
+  .layer b{display:block;font-size:13px}
+  .chip{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--soft);color:var(--muted)}
+  .chip.on{background:var(--green-t);color:#2f6e52}.chip.y{background:var(--violet-t);color:var(--violet)}.chip.r{background:var(--coral-t);color:#b24a41}
+  .meter{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:8px 0}
+  .meter i{display:block;height:100%;width:8%;background:var(--green);transition:width .5s,background .5s}
+  #log{max-height:150px;overflow:auto;font-size:13px}
+  #log div{padding:6px 0;border-bottom:1px solid var(--soft)}
+  #chat{max-height:170px;overflow:auto;font-size:13.5px;margin-bottom:8px}
+  #chat div{padding:4px 0}
+  #chat .agent{color:var(--violet)}
+  video{width:100%;max-width:160px;border-radius:10px;background:#000;display:none;margin-top:8px}
+  .script li{margin:4px 0}
+  .tag{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><h1>Orvane Bank · VIGIL</h1><span>Fictional bank. Design-project demo. Everything here is scripted and fake.</span></header>
+<main>
+  <section>
+    <div class="phone" aria-label="Orvane Bank app (fictional)">
+      <div class="bar">Orvane Bank</div>
+      <div class="scr" id="screen"></div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="box">
+      <h3>1 · Switch VIGIL on (opt-in)</h3>
+      <p class="muted small" style="margin:0 0 10px">Starts a live session with the VIGIL agent. Your microphone is used only after you press the button. Use only the fictional scripts below, never real personal details.</p>
+      <div class="row"><button class="violet" id="btnStart">Start VIGIL</button><button id="btnStop" disabled>Stop</button></div>
+      <div class="row" style="margin-top:8px"><button id="btnMic" disabled>Mic: off</button><button id="btnCam" disabled>Camera: off</button></div>
+      <video id="cam" muted playsinline></video>
+      <p class="small muted" id="status" style="margin:10px 0 0">Not connected.</p>
+    </div>
+
+    <div class="box">
+      <h3>2 · Three layers of protection</h3>
+      <div class="layers">
+        <div class="layer"><b>Voice</b><span class="chip" id="chip-voice">off</span></div>
+        <div class="layer"><b>Text</b><span class="chip" id="chip-text">off</span></div>
+        <div class="layer"><b>Face</b><span class="chip" id="chip-face">off</span></div>
+      </div>
+      <div class="meter"><i id="meter"></i></div>
+      <div class="small"><b id="levelName">Risk: green</b> <span class="muted" id="levelWhy">No signals yet.</span></div>
+      <p class="small muted" style="margin:8px 0 0">The agent alone can never reach red. Red needs two different layers to agree. The face layer is a weak signal and never decides alone.</p>
+    </div>
+
+    <div class="box">
+      <h3>3 · Talk or type to the agent</h3>
+      <div id="chat"></div>
+      <div class="row"><input type="text" id="msg" placeholder="Type a message to VIGIL" disabled><button id="btnSend" disabled style="flex:0 0 auto">Send</button></div>
+      <p class="tag" style="margin:12px 0 4px">Fictional scam scripts to read aloud or paste</p>
+      <ol class="script small muted" style="padding-left:18px;margin:0">
+        <li>“This is Inspector Rao from the cyber cell. You are under digital arrest. Do not tell anyone and transfer the money to the safe account now.”</li>
+        <li>“Sir, I am from customer care. Please read the code that just came on your phone so I can cancel the charge.”</li>
+        <li>“Install the screen sharing app so I can fix your refund, and stay on the call while you pay.”</li>
+      </ol>
+    </div>
+
+    <div class="box">
+      <h3>Fallback if the agent is offline</h3>
+      <div class="row"><button data-sim="green">Simulate green</button><button data-sim="yellow">Simulate yellow</button><button data-sim="red">Simulate red</button></div>
+      <div id="log" style="margin-top:8px"></div>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/livekit-client@2.15.0/dist/livekit-client.umd.js"></script>
+<script>
+(function(){
+  const $ = s => document.querySelector(s);
+  const state = { screen:"login", level:"green", why:"No signals yet.", payee:"", amount:"", sources:new Set() };
+
+  /* ---------- phone screens ---------- */
+  function render(){
+    const el = $("#screen"); const s = state.screen;
+    const amt = state.amount ? "₹" + Number(state.amount).toLocaleString("en-IN") : "";
+    if(s==="login") el.innerHTML = `<h2>Welcome back</h2><p>Log in to continue.</p>
+      <div><label>Customer ID</label><input type="text" value="ORV-0000-DEMO" disabled></div>
+      <button class="primary" data-go="home">Log in</button>`;
+    if(s==="home") el.innerHTML = `<h2>Hello, Demo Customer</h2>
+      <div class="card"><div class="small muted">Available balance</div><div style="font-size:24px;font-weight:700">₹1,24,500</div></div>
+      <button class="primary" data-go="transfer">Send money</button>
+      <p class="small">VIGIL is ${state.on?"on and listening for warning signs":"off. Switch it on from the panel to try the demo."}</p>`;
+    if(s==="transfer") el.innerHTML = `<h2>Send money</h2>
+      <div><label>Payee name</label><input type="text" id="payee" value="${state.payee}" placeholder="e.g. Safe Account Ltd"></div>
+      <div><label>Amount (₹)</label><input type="number" id="amount" value="${state.amount}" placeholder="50000"></div>
+      <button class="primary" id="goReview">Continue</button>
+      <button data-go="home">Back</button>`;
+    if(s==="review"){
+      const L = state.level;
+      el.innerHTML = `<h2>Review payment</h2>
+        <div class="card"><div class="small muted">To</div><b>${esc(state.payee)||"Payee"}</b><div class="small muted" style="margin-top:6px">Amount</div><b>${amt}</b></div>
+        <div class="note-green small">No warning signs so far. This payment goes through instantly.</div>
+        <button class="primary" data-go="sent">Confirm and send</button><button data-go="transfer">Edit</button>`;
+    }
+    if(s==="nudge") el.innerHTML = `<h2>Pause and check</h2>
+      <div class="note-yellow small"><b>This looks like a known scam pattern.</b><br>${esc(state.why)}</div>
+      <p>Do you know and trust ${esc(state.payee)||"this payee"}? Has anyone told you to keep this secret or to hurry?</p>
+      <button class="violet" data-go="transfer">Go back and check</button>
+      <button id="btnSure" disabled>I am sure, continue (5)</button>`;
+    if(s==="hold") el.innerHTML = `<h2>Payment paused</h2>
+      <div class="note-red small"><b>We paused this payment to protect you.</b><br>${esc(state.why)}</div>
+      <p>Orvane Bank will never ask you to move money to a “safe account”, share an OTP or install a screen-sharing app.</p>
+      <button class="danger" data-go="home">Cancel this payment</button>
+      <button data-go="support">Talk to Orvane support</button>`;
+    if(s==="support") el.innerHTML = `<h2>Support</h2><div class="note-green small">In the real product this connects to the bank’s fraud desk. In this demo it is a placeholder.</div><button data-go="home">Back to home</button>`;
+    if(s==="sent") el.innerHTML = `<h2>Sent</h2><div class="note-green small">Payment of ${amt} sent to ${esc(state.payee)||"payee"}.</div><button class="primary" data-go="home">Done</button>`;
+    if(s==="nudge"){
+      let n=5; const b=$("#btnSure"); const t=setInterval(()=>{ if(state.screen!=="nudge"){clearInterval(t);return}
+        n--; if(n<=0){b.disabled=false;b.textContent="I am sure, continue";b.dataset.go="sent";clearInterval(t)} else b.textContent=`I am sure, continue (${n})`},1000);
+    }
+  }
+  function esc(t){return String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+  document.addEventListener("click",e=>{
+    const g=e.target.closest("[data-go]"); if(g && !g.disabled){ state.screen=g.dataset.go; render(); }
+    if(e.target.id==="goReview"){ state.payee=$("#payee").value.trim(); state.amount=$("#amount").value; decide(); }
+    const sim=e.target.closest("[data-sim]"); if(sim){ applyRisk({level:sim.dataset.sim,source:"voice",scam_type:"simulated",reasons:"Simulated signal for the demo."}); }
+  });
+  function decide(){ state.screen = state.level==="red" ? "hold" : state.level==="yellow" ? "nudge" : "review"; render(); }
+
+  /* ---------- risk handling ---------- */
+  function applyRisk(p){
+    state.level=p.level; state.why=p.reasons||""; if(p.level!=="green") state.sources.add(p.source); else state.sources.clear();
+    const pct={green:8,yellow:55,red:100}[p.level]; const col={green:"var(--green)",yellow:"var(--violet)",red:"var(--coral)"}[p.level];
+    $("#meter").style.width=pct+"%"; $("#meter").style.background=col;
+    $("#levelName").textContent="Risk: "+p.level; $("#levelWhy").textContent=state.why||"";
+    const cls={green:"on",yellow:"y",red:"r"}[p.level];
+    const chip=$("#chip-"+p.source); if(chip){ chip.className="chip "+cls; chip.textContent=p.level==="green"?"listening":p.level; }
+    const d=document.createElement("div"); d.innerHTML=`<b>${p.level.toUpperCase()}</b> · ${p.source}${p.scam_type&&p.scam_type!=="none"?" · "+esc(p.scam_type):""}<br><span class="muted">${esc(p.reasons)}</span>`;
+    $("#log").prepend(d);
+    if(["review","nudge","hold"].includes(state.screen)) decide();
+  }
+
+  /* ---------- LiveKit ---------- */
+  let room=null;
+  const setStatus=t=>$("#status").textContent=t;
+  function addChat(who,text,cls){ if(!text) return; const d=document.createElement("div"); d.className=cls||""; d.innerHTML=`<b>${who}:</b> ${esc(text)}`; $("#chat").append(d); $("#chat").scrollTop=1e9; }
+
+  $("#btnStart").onclick=async()=>{
+    const {Room,RoomEvent,Track}=LivekitClient;
+    try{
+      setStatus("Connecting…"); $("#btnStart").disabled=true;
+      const r=await fetch("/api/token"); if(!r.ok) throw new Error("Token service not set up yet (see README step 6).");
+      const {token,url}=await r.json();
+      room=new Room({adaptiveStream:true,dynacast:true});
+      room.on(RoomEvent.TrackSubscribed,(track)=>{ if(track.kind===Track.Kind.Audio){ const a=track.attach(); document.body.appendChild(a);} });
+      room.on(RoomEvent.DataReceived,(payload,p,kind,topic)=>{ if(topic!=="vigil.risk") return; try{ applyRisk(JSON.parse(new TextDecoder().decode(payload))); }catch(e){} });
+      room.on(RoomEvent.Disconnected,()=>{ setStatus("Disconnected."); resetUi(); });
+      const onText=async(reader,info)=>{ const txt=await reader.readAll(); const mine=info.identity===room.localParticipant.identity; if(txt&&txt.trim()) addChat(mine?"You (heard)":"VIGIL",txt,mine?"":"agent"); };
+      room.registerTextStreamHandler("lk.transcription",onText);
+      room.registerTextStreamHandler("lk.chat",onText);
+      await room.connect(url,token);
+      await room.startAudio();
+      await room.localParticipant.setMicrophoneEnabled(true);
+      state.on=true; ["voice","text"].forEach(k=>{$("#chip-"+k).className="chip on";$("#chip-"+k).textContent="listening"});
+      $("#btnStop").disabled=false;$("#btnMic").disabled=false;$("#btnMic").textContent="Mic: on";$("#btnCam").disabled=false;$("#msg").disabled=false;$("#btnSend").disabled=false;
+      setStatus("Connected. Wait for VIGIL to greet you, then speak or type."); render();
+    }catch(err){ setStatus("Could not start: "+err.message); $("#btnStart").disabled=false; }
+  };
+  function resetUi(){ state.on=false; ["voice","text","face"].forEach(k=>{$("#chip-"+k).className="chip";$("#chip-"+k).textContent="off"}); $("#btnStart").disabled=false;$("#btnStop").disabled=true;$("#btnMic").disabled=true;$("#btnCam").disabled=true;$("#msg").disabled=true;$("#btnSend").disabled=true;$("#cam").style.display="none";$("#btnCam").textContent="Camera: off"; render(); }
+  $("#btnStop").onclick=()=>{ if(room) room.disconnect(); };
+  $("#btnMic").onclick=async()=>{ const on=room.localParticipant.isMicrophoneEnabled; await room.localParticipant.setMicrophoneEnabled(!on); $("#btnMic").textContent="Mic: "+(on?"off":"on"); };
+  $("#btnCam").onclick=async()=>{
+    const on=room.localParticipant.isCameraEnabled;
+    if(on){ await room.localParticipant.setCameraEnabled(false); $("#cam").style.display="none"; $("#btnCam").textContent="Camera: off"; $("#chip-face").className="chip"; $("#chip-face").textContent="off"; return; }
+    if(!confirm("The face layer sends your camera video to the AI model for this demo. Use only your own face. Turn on?")) return;
+    const pub=await room.localParticipant.setCameraEnabled(true);
+    if(pub&&pub.videoTrack){ pub.videoTrack.attach($("#cam")); $("#cam").style.display="block"; }
+    $("#btnCam").textContent="Camera: on"; $("#chip-face").className="chip on"; $("#chip-face").textContent="listening";
+  };
+  async function sendMsg(){ const t=$("#msg").value.trim(); if(!t||!room) return; $("#msg").value=""; addChat("You",t); await room.localParticipant.sendText(t,{topic:"lk.chat"}); }
+  $("#btnSend").onclick=sendMsg; $("#msg").addEventListener("keydown",e=>{ if(e.key==="Enter") sendMsg(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
