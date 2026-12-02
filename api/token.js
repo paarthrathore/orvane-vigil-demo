@@ -8,6 +8,9 @@ module.exports = async (req, res) => {
     res.status(500).json({ error: "Server is missing LiveKit settings." });
     return;
   }
+  // Be forgiving about how the URL was pasted: always hand the browser a wss:// address.
+  const host = LIVEKIT_URL.trim().replace(/^[a-z]*:?\/\//i, "").replace(/\/+$/, "");
+  const url = "wss://" + host;
   const id = Math.random().toString(36).slice(2, 8);
   const room = "vigil-" + id;
   const identity = "customer-" + id;
@@ -24,5 +27,5 @@ module.exports = async (req, res) => {
   });
   const token = await at.toJwt();
   res.setHeader("Cache-Control", "no-store");
-  res.status(200).json({ token, url: LIVEKIT_URL, room });
+  res.status(200).json({ token, url, room });
 };
