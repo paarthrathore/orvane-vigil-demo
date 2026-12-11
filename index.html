@@ -2,205 +2,351 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Orvane Bank · VIGIL live demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <style>
-  :root{
-    --bg:#fff; --fg:#262626; --muted:#595959; --line:#d9d9d9; --soft:#f5f5f3;
-    --green:#3f8f6b; --green-t:#e3f1ea; --violet:#6a5db8; --violet-t:#ece9f7; --coral:#d9645a; --coral-t:#f9e4e1;
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 "Open Sans",system-ui,sans-serif}
-  header{padding:18px 28px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
-  header h1{margin:0;font:700 20px Roboto,system-ui,sans-serif;letter-spacing:.02em;text-transform:uppercase}
-  header span{color:var(--muted);font-size:13px}
-  main{display:grid;grid-template-columns:minmax(300px,380px) minmax(320px,1fr);gap:32px;padding:28px;max-width:1100px;margin:0 auto}
-  @media(max-width:820px){main{grid-template-columns:1fr}}
-  /* phone */
-  .phone{width:100%;max-width:360px;margin:0 auto;border:10px solid #1f1f1f;border-radius:36px;background:#fff;overflow:hidden;min-height:640px;display:flex;flex-direction:column}
-  .bar{background:var(--green);color:#fff;padding:14px 18px;font-weight:700}
-  .scr{padding:18px;flex:1;display:flex;flex-direction:column;gap:12px}
-  .scr h2{margin:0;font-size:18px}
-  .scr p{margin:0;color:var(--muted);font-size:13.5px}
-  .card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft)}
-  label{font-size:12px;color:var(--muted);display:block;margin-bottom:4px}
-  input[type=text],input[type=number]{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
-  button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--line);background:#fff;padding:10px 14px;color:var(--fg)}
-  button.primary{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
-  button.violet{background:var(--violet);border-color:var(--violet);color:#fff;font-weight:700}
-  button.danger{background:var(--coral);border-color:var(--coral);color:#fff;font-weight:700}
-  button:disabled{opacity:.5;cursor:not-allowed}
-  .row{display:flex;gap:8px}.row>*{flex:1}
-  .note-yellow{background:var(--violet-t);border:1px solid #b9b0e2;border-radius:12px;padding:12px 14px}
-  .note-red{background:var(--coral-t);border:1px solid #e8b3ad;border-radius:12px;padding:12px 14px}
-  .note-green{background:var(--green-t);border:1px solid #b7dcc9;border-radius:12px;padding:12px 14px}
-  .muted{color:var(--muted)} .small{font-size:12.5px}
-  /* panel */
-  .panel h3{margin:0 0 8px;font:700 14px Roboto,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
-  .box{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:16px}
-  .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-  .layer{border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center}
-  .layer b{display:block;font-size:13px}
-  .chip{display:inline-block;margin-top:6px;padding:2px 10px;border-radius:99px;font-size:12px;background:var(--soft);color:var(--muted)}
-  .chip.on{background:var(--green-t);color:#2f6e52}.chip.y{background:var(--violet-t);color:var(--violet)}.chip.r{background:var(--coral-t);color:#b24a41}
-  .meter{height:12px;border-radius:99px;background:var(--soft);overflow:hidden;margin:8px 0}
-  .meter i{display:block;height:100%;width:8%;background:var(--green);transition:width .5s,background .5s}
-  #log{max-height:150px;overflow:auto;font-size:13px}
-  #log div{padding:6px 0;border-bottom:1px solid var(--soft)}
-  #chat{max-height:170px;overflow:auto;font-size:13.5px;margin-bottom:8px}
-  #chat div{padding:4px 0}
-  #chat .agent{color:var(--violet)}
-  video{width:100%;max-width:160px;border-radius:10px;background:#000;display:none;margin-top:8px}
-  .script li{margin:4px 0}
-  .tag{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+:root{
+  --bg:#eef2f4; --bg2:#dfe9ec; --surface:#ffffff; --surface2:#f2f6f7; --ink:#0f1d26; --muted:#5a6b77; --line:#d6e0e5;
+  --brand:#0b5a66; --brand2:#12a3a0; --brand-soft:#d6eef0;
+  --ok:#17794a; --ok-soft:#dbf3e4; --warn:#8a5600; --warn-soft:#fdeac4; --bad:#b3281d; --bad-soft:#fbdad5; --bezel:#16232c;
+  --hero:linear-gradient(145deg,#0a4552 0%,#0f7f86 60%,#18b3a6 100%); --shadow:0 20px 50px rgba(8,34,44,.25);
+  --head:'Space Grotesk','Inter',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0a1216; --bg2:#0f1c22; --surface:#13202a; --surface2:#1a2b36; --ink:#e7f0f3; --muted:#9fb3bf; --line:#2a3d49;
+  --brand:#4fd0cb; --brand2:#2aa7a8; --brand-soft:#133740;
+  --ok:#62d796; --ok-soft:#133528; --warn:#f2b44d; --warn-soft:#3a2b0d; --bad:#ff8c7e; --bad-soft:#3d1a16; --bezel:#04090c;
+  --hero:linear-gradient(145deg,#0a3a45 0%,#0d6a71 60%,#12887f 100%); --shadow:0 20px 50px rgba(0,0,0,.5); color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 500px at 10% -10%,var(--bg2),transparent 70%),var(--bg);color:var(--ink);font:14px/1.5 var(--body);
+  padding-block:24px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+h1,h2,h3{font-family:var(--head);margin:0;text-wrap:balance;letter-spacing:-.015em}
+.wrap{max-width:1180px;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.brandrow{display:flex;align-items:center;gap:12px}
+.mk{width:42px;height:42px;border-radius:13px;background:var(--hero);color:#fff;display:grid;place-items:center;font:700 20px var(--head);box-shadow:0 6px 16px rgba(11,90,102,.35)}
+header.top h1{font-size:26px;line-height:1.1}
+.sub{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.09em}
+.lede{margin:0;color:var(--muted);max-width:56ch;font-size:13px}
+.agentbadge{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:6px 13px;font-size:12px;font-weight:600;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.agentbadge i{width:9px;height:9px;border-radius:50%;background:var(--muted);display:block}
+.agentbadge.wait i{background:var(--warn)} .agentbadge.on{background:var(--ok-soft);color:var(--ok);border-color:transparent} .agentbadge.on i{background:var(--ok)}
+.grid{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.left{display:flex;flex-direction:column;gap:14px;align-items:center;min-width:0}
+.phone{width:100%;max-width:364px;height:700px;background:var(--bezel);border-radius:46px;padding:11px;box-shadow:var(--shadow),inset 0 0 0 2px rgba(255,255,255,.06);position:relative}
+.phone::before{content:"";position:absolute;top:19px;left:50%;transform:translateX(-50%);width:84px;height:22px;background:var(--bezel);border-radius:14px;z-index:3}
+.screen{height:100%;background:var(--surface);border-radius:36px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.status{display:flex;justify-content:space-between;align-items:center;padding:13px 24px 6px;font-size:11.5px;font-weight:600;font-variant-numeric:tabular-nums;position:relative;z-index:2}
+.screen.hero .status{color:#fff}
+.scr{flex:1;overflow-y:auto;padding:8px 18px 20px;display:flex;flex-direction:column;gap:12px;min-height:0}
+.scr h2{font-size:21px}
+.muted{color:var(--muted)} .small{font-size:12px}
+.logo{width:64px;height:64px;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;display:grid;place-items:center;font:700 28px var(--head)}
+.loginhero{background:var(--hero);color:#fff;margin:-8px -18px 4px;padding:34px 22px 30px;border-radius:0 0 34px 34px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.loginhero .muted{color:rgba(255,255,255,.8)} .loginhero h2{color:#fff}
+.dots{display:flex;gap:12px;justify-content:center;margin:8px 0}
+.dots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--brand);display:block;transition:background .12s}
+.dots i.on{background:var(--brand)}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.keys button{height:48px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);font:500 19px var(--head)}
+.keys button:active{background:var(--brand-soft);transform:scale(.94)}
+.btn{border:0;border-radius:14px;padding:13px 14px;background:var(--hero);color:#fff;font-weight:600;width:100%;box-shadow:0 6px 14px rgba(11,90,102,.22);transition:transform .15s,box-shadow .2s}
+.btn:not(:disabled):hover{transform:translateY(-2px)} .btn:not(:disabled):active{transform:scale(.97)}
+.btn.alt{background:var(--surface2);color:var(--ink);border:1px solid var(--line);box-shadow:none}
+.btn.bad{background:var(--bad);color:#fff} .btn.warn{background:var(--warn);color:#fff;box-shadow:none}
+.btn.sm{padding:8px 12px;width:auto;font-size:12.5px;border-radius:10px;white-space:nowrap;flex:none}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:13px}
+.card.ok{background:var(--ok-soft);border-color:transparent} .card.warn{background:var(--warn-soft);border-color:transparent} .card.bad{background:var(--bad-soft);border-color:transparent}
+.homehero{background:var(--hero);color:#fff;margin:-8px -18px 2px;padding:6px 20px 78px;border-radius:0 0 34px 34px}
+.homehero .muted{color:rgba(255,255,255,.78)} .homehero h2{color:#fff}
+.bal{background:var(--surface);border-radius:20px;padding:16px;margin-top:-62px;box-shadow:0 12px 28px rgba(8,34,44,.18);border:1px solid var(--line)}
+.bal .lab{font-size:12px;color:var(--muted)}
+.bal b{font:700 30px var(--head);display:block;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;gap:5px;font-size:11px;font-weight:600}
+.tile .ic{width:34px;height:34px;border-radius:11px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:16px}
+.tile.go .ic{background:var(--hero);color:#fff}
+.shield{display:flex;gap:12px;align-items:center;border-radius:16px;padding:12px;border:1px solid var(--line);background:var(--surface2)}
+.shield.on{background:var(--ok-soft);border-color:transparent} .shield.off{background:var(--bad-soft);border-color:transparent}
+.si{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-size:18px;background:var(--surface);flex:none}
+.av{width:38px;height:38px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font:700 15px var(--head);flex:none}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between}
+.stack{display:flex;flex-direction:column;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:600;background:var(--surface2);border:1px solid var(--line);color:var(--muted)}
+.chip.ok{background:var(--ok-soft);color:var(--ok);border-color:transparent} .chip.warn{background:var(--warn-soft);color:var(--warn);border-color:transparent} .chip.bad{background:var(--bad-soft);color:var(--bad);border-color:transparent}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:12px;color:var(--muted)}
+input[type=text],input[type=number]{font:inherit;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px 11px;width:100%}
+.amt{font:600 30px var(--head)!important;font-variant-numeric:tabular-nums}
+ul.plain{margin:0;padding-left:18px} ul.plain li{margin:2px 0}
+.sms{background:var(--surface);border:1px solid var(--line);border-radius:16px 16px 16px 4px;padding:10px 12px;font-size:12.5px}
+.under{width:100%;max-width:364px}
+.caption{border-radius:16px;padding:12px 14px;border:1px solid var(--line);background:var(--surface2);font-size:13px}
+.caption b{font-family:var(--head)}
+.caption.yellow{background:var(--warn-soft);border-color:transparent} .caption.red{background:var(--bad-soft);border-color:transparent} .caption.green{background:var(--ok-soft);border-color:transparent}
+/* panel */
+.panel{display:flex;flex-direction:column;gap:16px;min-width:0}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 10px 30px rgba(8,34,44,.07);min-width:0}
+.box h3{font-size:15px;margin-bottom:6px}
+.note{font-size:12px;color:var(--muted)}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px}
+.gstep{display:flex;gap:9px;align-items:flex-start;padding:10px 11px;border-radius:14px;background:var(--surface2);border:1px solid var(--line);font-size:12.5px}
+.gstep i{font:700 12px var(--head);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);flex:none;font-style:normal}
+.gstep.done{background:var(--ok-soft);border-color:transparent} .gstep.done i{background:var(--ok);color:#fff}
+.btns{display:flex;gap:8px;flex-wrap:wrap}.btns>*{flex:1 1 130px}
+.layers{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.layer{border:1px solid var(--line);border-radius:14px;padding:11px 8px;text-align:center;background:var(--surface2)}
+.layer b{display:block;font:600 13px var(--head)} .layer .tagw{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+.meter{height:12px;border-radius:99px;background:linear-gradient(90deg,var(--ok) 0 30%,var(--warn) 30% 60%,var(--bad) 60% 100%);position:relative;opacity:.92;margin:12px 0 10px}
+.meter i{position:absolute;top:-4px;left:8%;width:5px;height:20px;background:var(--ink);border-radius:3px;transform:translateX(-2px);box-shadow:0 0 0 2px var(--surface);transition:left .5s}
+#chat{max-height:190px;overflow:auto;font-size:13.5px;margin-bottom:10px;display:flex;flex-direction:column;gap:6px}
+#chat div{padding:7px 10px;border-radius:12px;background:var(--surface2);border:1px solid var(--line)}
+#chat .agent{background:var(--brand-soft);border-color:transparent}
+.scripts{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.script{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--surface2);font-size:13px}
+.script span{flex:1;min-width:0}
+#log{max-height:200px;overflow:auto;font-size:13px;margin-top:10px}
+#log div{padding:7px 0;border-bottom:1px solid var(--line)} #log div:last-child{border:0}
+.time{font-size:11px;color:var(--muted);margin-right:6px;font-variant-numeric:tabular-nums}
+video{width:100%;max-width:170px;border-radius:12px;background:#000;display:none;margin-top:10px}
+@media (prefers-reduced-motion:no-preference){
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.scr.enter>*{animation:rise .42s cubic-bezier(.2,.8,.2,1) both}
+.scr[data-s=hold] .card.bad{animation:shake .5s .2s both}
+.agentbadge.wait i{animation:pulse 1.2s infinite}
+.chip.live{animation:pulse 1.6s infinite}
+}
 </style>
 </head>
 <body>
-<header><h1>Orvane Bank · VIGIL</h1><span>Fictional bank. Design-project demo. Everything here is scripted and fake.</span></header>
-<main>
-  <section>
-    <div class="phone" aria-label="Orvane Bank app (fictional)">
-      <div class="bar">Orvane Bank</div>
-      <div class="scr" id="screen"></div>
-    </div>
-  </section>
+<div class="wrap">
+  <header class="top">
+    <div class="brandrow"><div class="mk">O</div><div><div class="sub">Scam-protection prototype · live demo</div><h1>Orvane Bank × VIGIL</h1></div></div>
+    <p class="lede">A fictional bank. Press Start VIGIL, then try a scripted scam while you make a payment. Everything here is scripted and fake.</p>
+    <span class="agentbadge" id="agentBadge" role="status"><i></i><span id="agentTxt">Not connected</span></span>
+  </header>
 
-  <section class="panel">
-    <div class="box">
-      <h3>1 · Switch VIGIL on (opt-in)</h3>
-      <p class="muted small" style="margin:0 0 10px">Starts a live session with the VIGIL agent. Your microphone is used only after you press the button. Use only the fictional scripts below, never real personal details.</p>
-      <div class="row"><button class="violet" id="btnStart">Start VIGIL</button><button id="btnStop" disabled>Stop</button></div>
-      <div class="row" style="margin-top:8px"><button id="btnMic" disabled>Mic: off</button><button id="btnCam" disabled>Camera: off</button></div>
-      <video id="cam" muted playsinline></video>
-      <p class="small muted" id="status" style="margin:10px 0 0">Not connected.</p>
+  <div class="grid">
+    <div class="left">
+      <div class="phone" aria-label="Orvane Bank app (fictional)"><div class="screen" id="screenWrap"><div class="status" id="statusBar"></div><div class="scr" id="scr"></div></div></div>
+      <div class="under"><div class="caption" id="caption"><b>VIGIL</b> is off. Start it from the panel to protect this payment.</div></div>
     </div>
 
-    <div class="box">
-      <h3>2 · Three layers of protection</h3>
-      <div class="layers">
-        <div class="layer"><b>Voice</b><span class="chip" id="chip-voice">off</span></div>
-        <div class="layer"><b>Text</b><span class="chip" id="chip-text">off</span></div>
-        <div class="layer"><b>Face</b><span class="chip" id="chip-face">off</span></div>
+    <div class="panel">
+      <div class="box">
+        <h3>Start here</h3>
+        <div class="guide" id="guide"></div>
       </div>
-      <div class="meter"><i id="meter"></i></div>
-      <div class="small"><b id="levelName">Risk: green</b> <span class="muted" id="levelWhy">No signals yet.</span></div>
-      <p class="small muted" style="margin:8px 0 0">The agent alone can never reach red. Red needs two different layers to agree. The face layer is a weak signal and never decides alone.</p>
-    </div>
 
-    <div class="box">
-      <h3>3 · Talk or type to the agent</h3>
-      <div id="chat"></div>
-      <div class="row"><input type="text" id="msg" placeholder="Type a message to VIGIL" disabled><button id="btnSend" disabled style="flex:0 0 auto">Send</button></div>
-      <p class="tag" style="margin:12px 0 4px">Fictional scam scripts to read aloud or paste</p>
-      <ol class="script small muted" style="padding-left:18px;margin:0">
-        <li>“This is Inspector Rao from the cyber cell. You are under digital arrest. Do not tell anyone and transfer the money to the safe account now.”</li>
-        <li>“Sir, I am from customer care. Please read the code that just came on your phone so I can cancel the charge.”</li>
-        <li>“Install the screen sharing app so I can fix your refund, and stay on the call while you pay.”</li>
-      </ol>
-    </div>
+      <div class="box">
+        <h3>1 · Switch VIGIL on (opt-in)</h3>
+        <p class="note" style="margin:0 0 10px">Starts a live session with the VIGIL agent. Your microphone is used only after you press the button. Use only the fictional scripts below, never real personal details.</p>
+        <div class="btns"><button class="btn" id="btnStart">Start VIGIL</button><button class="btn alt" id="btnStop" disabled>Stop</button></div>
+        <div class="btns" style="margin-top:8px"><button class="btn alt" id="btnMic" disabled>Mic: off</button><button class="btn alt" id="btnCam" disabled>Camera: off</button></div>
+        <video id="cam" muted playsinline></video>
+        <p class="note" id="status" style="margin:10px 0 0">Not connected.</p>
+        <div class="btns" style="margin-top:10px"><button class="btn sm alt" id="btnRun">Run demo: fill in a risky payment</button><button class="btn sm alt" id="btnReset">Reset demo</button></div>
+      </div>
 
-    <div class="box">
-      <h3>Fallback if the agent is offline</h3>
-      <div class="row"><button data-sim="green">Simulate green</button><button data-sim="yellow">Simulate yellow</button><button data-sim="red">Simulate red</button></div>
-      <div id="log" style="margin-top:8px"></div>
+      <div class="box">
+        <h3>2 · Three layers of protection</h3>
+        <div class="layers">
+          <div class="layer"><b>Voice</b><span class="chip" id="chip-voice">off</span></div>
+          <div class="layer"><b>Text</b><span class="chip" id="chip-text">off</span></div>
+          <div class="layer"><b>Face</b><span class="chip" id="chip-face">off</span><span class="tagw">weak signal</span></div>
+        </div>
+        <div class="meter"><i id="meter"></i></div>
+        <div class="small"><b id="levelName">Risk: green</b> <span class="muted" id="levelWhy">No signals yet.</span></div>
+        <p class="note" style="margin:8px 0 0">The agent alone can never reach red. Red needs two different layers to agree. The face layer is a weak signal and never decides alone.</p>
+        <div id="log"></div>
+      </div>
+
+      <div class="box">
+        <h3>3 · Talk or type to the agent</h3>
+        <div id="chat"></div>
+        <div class="btns"><input type="text" id="msg" placeholder="Type a message to VIGIL" disabled style="flex:3 1 200px"><button class="btn sm" id="btnSend" disabled style="flex:0 0 auto">Send</button></div>
+        <p class="sub" style="margin:14px 0 4px">Fictional scam scripts: read aloud, or send as text</p>
+        <div class="scripts">
+          <div class="script"><span>“This is Inspector Rao from the cyber cell. You are under digital arrest. Do not tell anyone and transfer the money to the safe account now.”</span><button class="btn sm alt" data-script="0" disabled>Send</button></div>
+          <div class="script"><span>“Sir, I am from customer care. Please read the code that just came on your phone so I can cancel the charge.”</span><button class="btn sm alt" data-script="1" disabled>Send</button></div>
+          <div class="script"><span>“Install the screen sharing app so I can fix your refund, and stay on the call while you pay.”</span><button class="btn sm alt" data-script="2" disabled>Send</button></div>
+        </div>
+      </div>
+
+      <div class="box">
+        <h3>Fallback if the agent is offline</h3>
+        <div class="btns"><button class="btn alt" data-sim="green">Simulate green</button><button class="btn alt" data-sim="yellow">Simulate yellow</button><button class="btn alt" data-sim="red">Simulate red</button></div>
+      </div>
     </div>
-  </section>
-</main>
+  </div>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/livekit-client@2.15.0/dist/livekit-client.umd.js"></script>
 <script>
 (function(){
   const $ = s => document.querySelector(s);
-  const state = { screen:"login", level:"green", why:"No signals yet.", payee:"", amount:"", sources:new Set() };
+  const SCRIPTS = [
+    "This is Inspector Rao from the cyber cell. You are under digital arrest. Do not tell anyone and transfer the money to the safe account now.",
+    "Sir, I am from customer care. Please read the code that just came on your phone so I can cancel the charge.",
+    "Install the screen sharing app so I can fix your refund, and stay on the call while you pay."
+  ];
+  const state = { screen:"login", pin:"", pinErr:false, level:"green", why:"No signals yet.", payee:"", amount:"", sources:new Set(), on:false, did:{} };
+  const esc = t => String(t==null?"":t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const clock = () => { const d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
+  const fmt = n => "₹" + Number(n).toLocaleString("en-IN");
 
-  /* ---------- phone screens ---------- */
+  /* ---------- phone ---------- */
+  let lastScreen = "", nudgeTimer = null;
   function render(){
-    const el = $("#screen"); const s = state.screen;
-    const amt = state.amount ? "₹" + Number(state.amount).toLocaleString("en-IN") : "";
-    if(s==="login") el.innerHTML = `<h2>Welcome back</h2><p>Log in to continue.</p>
-      <div><label>Customer ID</label><input type="text" value="ORV-0000-DEMO" disabled></div>
-      <button class="primary" data-go="home">Log in</button>`;
-    if(s==="home") el.innerHTML = `<h2>Hello, Demo Customer</h2>
-      <div class="card"><div class="small muted">Available balance</div><div style="font-size:24px;font-weight:700">₹1,24,500</div></div>
-      <button class="primary" data-go="transfer">Send money</button>
-      <p class="small">VIGIL is ${state.on?"on and listening for warning signs":"off. Switch it on from the panel to try the demo."}</p>`;
-    if(s==="transfer") el.innerHTML = `<h2>Send money</h2>
-      <div><label>Payee name</label><input type="text" id="payee" value="${state.payee}" placeholder="e.g. Safe Account Ltd"></div>
-      <div><label>Amount (₹)</label><input type="number" id="amount" value="${state.amount}" placeholder="50000"></div>
-      <button class="primary" id="goReview">Continue</button>
-      <button data-go="home">Back</button>`;
-    if(s==="review"){
-      const L = state.level;
-      el.innerHTML = `<h2>Review payment</h2>
-        <div class="card"><div class="small muted">To</div><b>${esc(state.payee)||"Payee"}</b><div class="small muted" style="margin-top:6px">Amount</div><b>${amt}</b></div>
-        <div class="note-green small">No warning signs so far. This payment goes through instantly.</div>
-        <button class="primary" data-go="sent">Confirm and send</button><button data-go="transfer">Edit</button>`;
+    const el = $("#scr"), s = state.screen, amt = state.amount ? fmt(state.amount) : "";
+    clearInterval(nudgeTimer);
+    $("#statusBar").innerHTML = "<span>"+clock()+"</span><span>"+(state.on && s!=="login" ? "VIGIL on" : "")+"</span>";
+    $("#screenWrap").classList.toggle("hero", s==="login" || s==="home");
+    let h = "";
+    if(s==="login"){
+      h = '<div class="loginhero"><div class="logo">O</div><h2>Orvane Bank</h2><div class="muted">Sign in with your 4-digit PIN.<br>Demo PIN: 1234</div></div>'
+        + '<div class="dots" aria-label="PIN entered">'+[0,1,2,3].map(i=>'<i class="'+(i<state.pin.length?"on":"")+'"></i>').join("")+'</div>'
+        + (state.pinErr?'<div class="chip bad" role="alert">Wrong PIN, try again</div>':"")
+        + '<div class="keys">'+[1,2,3,4,5,6,7,8,9,"C",0,"⌫"].map(k=>'<button data-key="'+k+'">'+k+'</button>').join("")+'</div>';
+    } else if(s==="home"){
+      h = '<div class="homehero"><div class="muted small">Good evening</div><h2>Mr Sharma</h2></div>'
+        + '<div class="bal"><span class="lab">Savings · XXXX 5521</span><b>₹18,64,250</b></div>'
+        + '<div class="tiles"><button class="tile go" data-go="pay"><span class="ic">↗</span>Send</button><button class="tile" data-go="pay"><span class="ic">▦</span>Scan QR</button><button class="tile" data-go="pay"><span class="ic">☰</span>Bills</button><button class="tile" data-go="pay"><span class="ic">⋯</span>More</button></div>'
+        + '<div class="shield '+(state.on?"on":"off")+'"><span class="si">'+(state.on?"🛡":"⚠")+'</span><div><b>VIGIL '+(state.on?"active":"not active")+'</b><div class="small muted">'+(state.on?"Your payments are checked, and the voice and text helpers are listening for warning signs.":"Press Start VIGIL in the panel to switch on extra protection.")+'</div></div></div>';
+    } else if(s==="pay"){
+      h = '<button class="btn alt sm" data-go="home" style="align-self:flex-start">← Back</button><h2>Send money</h2>'
+        + '<div class="field"><label for="payee">Payee name</label><input type="text" id="payee" value="'+esc(state.payee)+'" placeholder="e.g. Safe Account Ltd"></div>'
+        + '<div class="field"><label for="amount">Amount (₹)</label><input class="amt" type="number" inputmode="numeric" id="amount" value="'+esc(state.amount)+'" placeholder="50000"></div>'
+        + '<div class="small muted">Your usual transfer is about ₹12,000.</div>'
+        + '<button class="btn" id="goReview">Continue</button>';
+    } else if(s==="review"){
+      h = '<button class="btn alt sm" data-go="pay" style="align-self:flex-start">← Edit</button><h2>Review payment</h2>'
+        + '<div class="card stack"><div class="small muted">To</div><div class="row" style="justify-content:flex-start;gap:10px"><span class="av">'+esc((state.payee||"P").trim()[0]||"P")+'</span><b>'+esc(state.payee||"Payee")+'</b></div><div class="small muted">Amount</div><b style="font:700 24px var(--head)">'+amt+'</b></div>'
+        + '<div class="card ok small">No warning signs so far. This payment goes through instantly.</div>'
+        + '<button class="btn" data-go="sent">Confirm and send</button>';
+    } else if(s==="nudge"){
+      h = '<h2>Check before you send</h2><div class="card warn stack"><b>This looks like a known scam pattern</b><span class="small">'+esc(state.why)+'</span></div>'
+        + '<div class="card stack"><b>Do you know and trust '+esc(state.payee||"this payee")+'?</b><span class="small">Has anyone told you to keep this secret or to hurry?</span></div>'
+        + '<button class="btn" data-go="pay">Go back and check</button><button class="btn alt" id="btnSure" disabled>I am sure, continue (5)</button>';
+    } else if(s==="hold"){
+      h = '<h2>Payment paused</h2><div class="card bad stack"><b>We paused this payment to protect you</b><span class="small">'+esc(state.why)+'</span></div>'
+        + '<div class="small muted">Orvane Bank will never ask you to move money to a “safe account”, share an OTP or install a screen-sharing app.</div>'
+        + '<button class="btn bad" data-go="home">Cancel this payment</button><button class="btn alt" data-go="support">Talk to Orvane support</button>';
+    } else if(s==="support"){
+      h = '<h2>Support</h2><div class="card ok small">In the real product this connects to the bank’s fraud desk. In this demo it is a placeholder.</div><button class="btn" data-go="home">Back to home</button>';
+    } else if(s==="sent"){
+      h = '<div class="card ok stack"><h2>Sent</h2><div>Payment of '+amt+' sent to '+esc(state.payee||"payee")+'.</div></div><button class="btn" data-go="home">Done</button>';
     }
-    if(s==="nudge") el.innerHTML = `<h2>Pause and check</h2>
-      <div class="note-yellow small"><b>This looks like a known scam pattern.</b><br>${esc(state.why)}</div>
-      <p>Do you know and trust ${esc(state.payee)||"this payee"}? Has anyone told you to keep this secret or to hurry?</p>
-      <button class="violet" data-go="transfer">Go back and check</button>
-      <button id="btnSure" disabled>I am sure, continue (5)</button>`;
-    if(s==="hold") el.innerHTML = `<h2>Payment paused</h2>
-      <div class="note-red small"><b>We paused this payment to protect you.</b><br>${esc(state.why)}</div>
-      <p>Orvane Bank will never ask you to move money to a “safe account”, share an OTP or install a screen-sharing app.</p>
-      <button class="danger" data-go="home">Cancel this payment</button>
-      <button data-go="support">Talk to Orvane support</button>`;
-    if(s==="support") el.innerHTML = `<h2>Support</h2><div class="note-green small">In the real product this connects to the bank’s fraud desk. In this demo it is a placeholder.</div><button data-go="home">Back to home</button>`;
-    if(s==="sent") el.innerHTML = `<h2>Sent</h2><div class="note-green small">Payment of ${amt} sent to ${esc(state.payee)||"payee"}.</div><button class="primary" data-go="home">Done</button>`;
+    el.innerHTML = h; el.dataset.s = s;
+    if(s!==lastScreen){ el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter"); lastScreen=s; setTimeout(()=>el.classList.remove("enter"),900); }
     if(s==="nudge"){
-      let n=5; const b=$("#btnSure"); const t=setInterval(()=>{ if(state.screen!=="nudge"){clearInterval(t);return}
-        n--; if(n<=0){b.disabled=false;b.textContent="I am sure, continue";b.dataset.go="sent";clearInterval(t)} else b.textContent=`I am sure, continue (${n})`},1000);
+      let n=5; const b=$("#btnSure");
+      nudgeTimer=setInterval(()=>{ if(state.screen!=="nudge"){clearInterval(nudgeTimer);return}
+        n--; if(n<=0){ b.disabled=false; b.textContent="I am sure, continue"; b.dataset.go="sent"; clearInterval(nudgeTimer); } else b.textContent="I am sure, continue ("+n+")"; },1000);
     }
+    if(s==="pay") state.did.pay=true;
+    if(s!=="login") state.did.login=true;
+    updateGuide();
   }
-  function esc(t){return String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
-  document.addEventListener("click",e=>{
-    const g=e.target.closest("[data-go]"); if(g && !g.disabled){ state.screen=g.dataset.go; render(); }
-    if(e.target.id==="goReview"){ state.payee=$("#payee").value.trim(); state.amount=$("#amount").value; decide(); }
-    const sim=e.target.closest("[data-sim]"); if(sim){ applyRisk({level:sim.dataset.sim,source:"voice",scam_type:"simulated",reasons:"Simulated signal for the demo."}); }
-  });
-  function decide(){ state.screen = state.level==="red" ? "hold" : state.level==="yellow" ? "nudge" : "review"; render(); }
+  function decide(){ state.screen = state.level==="red" ? "hold" : state.level==="yellow" ? "nudge" : "review"; render(); updateCaption(); }
 
-  /* ---------- risk handling ---------- */
+  document.addEventListener("click",e=>{
+    const k=e.target.closest("[data-key]");
+    if(k){ const v=k.dataset.key;
+      if(v==="C") state.pin=""; else if(v==="⌫") state.pin=state.pin.slice(0,-1); else if(state.pin.length<4) state.pin+=v;
+      state.pinErr=false;
+      if(state.pin.length===4){ if(state.pin==="1234"){ state.screen="home"; state.pin=""; } else { state.pinErr=true; state.pin=""; } }
+      render(); return; }
+    const g=e.target.closest("[data-go]"); if(g && !g.disabled){ state.screen=g.dataset.go; render(); return; }
+    if(e.target.id==="goReview"){ state.payee=$("#payee").value.trim(); state.amount=$("#amount").value; decide(); return; }
+    const sim=e.target.closest("[data-sim]"); if(sim){ applyRisk({level:sim.dataset.sim,source:"voice",scam_type:"simulated",reasons:"Simulated signal for the demo."}); return; }
+    const sc=e.target.closest("[data-script]"); if(sc && !sc.disabled){ sendText(SCRIPTS[Number(sc.dataset.script)]); }
+  });
+  document.addEventListener("input",e=>{ if(e.target.id==="payee") state.payee=e.target.value; if(e.target.id==="amount") state.amount=e.target.value; });
+
+  /* ---------- guide, caption, badge ---------- */
+  function updateGuide(){
+    const steps=[["Log in","PIN 1234",state.did.login],["Start VIGIL","Press the button",state.on],["Open Send money","Enter an amount",state.did.pay],["Read a scam script","Aloud or as text",state.did.risk]];
+    $("#guide").innerHTML=steps.map((s,i)=>'<div class="gstep'+(s[2]?" done":"")+'"><i>'+(s[2]?"✓":(i+1))+'</i><span><b>'+s[0]+'</b><br><span class="muted">'+s[1]+'</span></span></div>').join("");
+  }
+  function updateCaption(){
+    const c=$("#caption"), L=state.level;
+    if(!state.on && L==="green"){ c.className="caption"; c.innerHTML="<b>VIGIL</b> is off. Start it from the panel to protect this payment."; return; }
+    if(L==="green"){ c.className="caption green"; c.innerHTML="<b>VIGIL is listening.</b> No warning signs yet."; return; }
+    const layers=[...state.sources].join(" + ")||"agent";
+    if(L==="yellow"){ c.className="caption yellow"; c.innerHTML="<b>Yellow</b> · "+esc(layers)+": "+esc(state.why)+"<br><span class=\"muted\">The customer is asked to pause and check.</span>"; return; }
+    c.className="caption red"; c.innerHTML="<b>Red</b> · "+esc(layers)+(state.sources.size>1?" agree: ":" flagged: ")+esc(state.why)+"<br><span class=\"muted\">The payment is paused.</span>";
+  }
+  function setBadge(kind,text){ const b=$("#agentBadge"); b.className="agentbadge"+(kind?" "+kind:""); $("#agentTxt").textContent=text; }
+
+  /* ---------- risk ---------- */
   function applyRisk(p){
-    state.level=p.level; state.why=p.reasons||""; if(p.level!=="green") state.sources.add(p.source); else state.sources.clear();
-    const pct={green:8,yellow:55,red:100}[p.level]; const col={green:"var(--green)",yellow:"var(--violet)",red:"var(--coral)"}[p.level];
-    $("#meter").style.width=pct+"%"; $("#meter").style.background=col;
-    $("#levelName").textContent="Risk: "+p.level; $("#levelWhy").textContent=state.why||"";
-    const cls={green:"on",yellow:"y",red:"r"}[p.level];
+    if(!["green","yellow","red"].includes(p.level)) return;
+    state.level=p.level; state.why=p.reasons||""; state.did.risk = state.did.risk || p.level!=="green";
+    if(p.level!=="green") state.sources.add(p.source); else state.sources.clear();
+    const pos={green:8,yellow:50,red:92}[p.level];
+    $("#meter").style.left=pos+"%";
+    $("#levelName").textContent="Risk: "+p.level; $("#levelWhy").textContent=state.why;
+    const cls={green:"ok",yellow:"warn",red:"bad"}[p.level];
     const chip=$("#chip-"+p.source); if(chip){ chip.className="chip "+cls; chip.textContent=p.level==="green"?"listening":p.level; }
-    const d=document.createElement("div"); d.innerHTML=`<b>${p.level.toUpperCase()}</b> · ${p.source}${p.scam_type&&p.scam_type!=="none"?" · "+esc(p.scam_type):""}<br><span class="muted">${esc(p.reasons)}</span>`;
+    const d=document.createElement("div");
+    d.innerHTML='<span class="time">'+clock()+'</span><b>'+p.level.toUpperCase()+'</b> · '+esc(p.source)+(p.scam_type&&p.scam_type!=="none"?" · "+esc(p.scam_type):"")+'<br><span class="muted">'+esc(p.reasons)+'</span>';
     $("#log").prepend(d);
+    updateCaption(); updateGuide();
     if(["review","nudge","hold"].includes(state.screen)) decide();
   }
 
   /* ---------- LiveKit ---------- */
   let room=null;
   const setStatus=t=>$("#status").textContent=t;
-  function addChat(who,text,cls){ if(!text) return; const d=document.createElement("div"); d.className=cls||""; d.innerHTML=`<b>${who}:</b> ${esc(text)}`; $("#chat").append(d); $("#chat").scrollTop=1e9; }
+  function addChat(who,text,cls){ if(!text) return; const d=document.createElement("div"); d.className=cls||""; d.innerHTML="<b>"+esc(who)+":</b> "+esc(text); $("#chat").append(d); $("#chat").scrollTop=1e9; }
+  function refreshAgent(){
+    if(!room){ setBadge("","Not connected"); return; }
+    const n=room.remoteParticipants.size;
+    if(n>0){ setBadge("on","VIGIL agent online"); setStatus("Connected. VIGIL is in the room: speak or type."); }
+    else { setBadge("wait","Connected, waiting for the agent"); setStatus("Connected. Waiting for the agent to join. Is python agent.py dev running?"); }
+  }
 
   $("#btnStart").onclick=async()=>{
     const {Room,RoomEvent,Track}=LivekitClient;
     try{
-      setStatus("Connecting…"); $("#btnStart").disabled=true;
-      const r=await fetch("/api/token"); if(!r.ok) throw new Error("Token service not set up yet (see README step 6).");
+      setStatus("Connecting…"); setBadge("wait","Connecting…"); $("#btnStart").disabled=true;
+      const r=await fetch("/api/token"); if(!r.ok) throw new Error("Token service not set up yet (check the LiveKit settings in Vercel).");
       const {token,url}=await r.json();
       room=new Room({adaptiveStream:true,dynacast:true});
       room.on(RoomEvent.TrackSubscribed,(track)=>{ if(track.kind===Track.Kind.Audio){ const a=track.attach(); document.body.appendChild(a);} });
       room.on(RoomEvent.DataReceived,(payload,p,kind,topic)=>{ if(topic!=="vigil.risk") return; try{ applyRisk(JSON.parse(new TextDecoder().decode(payload))); }catch(e){} });
-      room.on(RoomEvent.Disconnected,()=>{ setStatus("Disconnected."); resetUi(); });
+      room.on(RoomEvent.ParticipantConnected,refreshAgent);
+      room.on(RoomEvent.ParticipantDisconnected,refreshAgent);
+      room.on(RoomEvent.Disconnected,()=>{ setStatus("Disconnected."); room=null; setBadge("","Not connected"); resetUi(); });
       const onText=async(reader,info)=>{ const txt=await reader.readAll(); const mine=info.identity===room.localParticipant.identity; if(txt&&txt.trim()) addChat(mine?"You (heard)":"VIGIL",txt,mine?"":"agent"); };
       room.registerTextStreamHandler("lk.transcription",onText);
       room.registerTextStreamHandler("lk.chat",onText);
       await room.connect(url,token);
       await room.startAudio();
       await room.localParticipant.setMicrophoneEnabled(true);
-      state.on=true; ["voice","text"].forEach(k=>{$("#chip-"+k).className="chip on";$("#chip-"+k).textContent="listening"});
-      $("#btnStop").disabled=false;$("#btnMic").disabled=false;$("#btnMic").textContent="Mic: on";$("#btnCam").disabled=false;$("#msg").disabled=false;$("#btnSend").disabled=false;
-      setStatus("Connected. Wait for VIGIL to greet you, then speak or type."); render();
-    }catch(err){ setStatus("Could not start: "+err.message); $("#btnStart").disabled=false; }
+      state.on=true; ["voice","text"].forEach(k=>{ const c=$("#chip-"+k); c.className="chip ok live"; c.textContent="listening"; });
+      $("#btnStop").disabled=false; $("#btnMic").disabled=false; $("#btnMic").textContent="Mic: on"; $("#btnCam").disabled=false; $("#msg").disabled=false; $("#btnSend").disabled=false;
+      document.querySelectorAll("[data-script]").forEach(b=>b.disabled=false);
+      refreshAgent(); render(); updateCaption();
+    }catch(err){ setStatus("Could not start: "+err.message); setBadge("","Not connected"); $("#btnStart").disabled=false; }
   };
-  function resetUi(){ state.on=false; ["voice","text","face"].forEach(k=>{$("#chip-"+k).className="chip";$("#chip-"+k).textContent="off"}); $("#btnStart").disabled=false;$("#btnStop").disabled=true;$("#btnMic").disabled=true;$("#btnCam").disabled=true;$("#msg").disabled=true;$("#btnSend").disabled=true;$("#cam").style.display="none";$("#btnCam").textContent="Camera: off"; render(); }
+  function resetUi(){
+    state.on=false;
+    ["voice","text","face"].forEach(k=>{ const c=$("#chip-"+k); c.className="chip"; c.textContent="off"; });
+    $("#btnStart").disabled=false; $("#btnStop").disabled=true; $("#btnMic").disabled=true; $("#btnCam").disabled=true; $("#msg").disabled=true; $("#btnSend").disabled=true;
+    document.querySelectorAll("[data-script]").forEach(b=>b.disabled=true);
+    $("#cam").style.display="none"; $("#btnCam").textContent="Camera: off"; render(); updateCaption();
+  }
   $("#btnStop").onclick=()=>{ if(room) room.disconnect(); };
   $("#btnMic").onclick=async()=>{ const on=room.localParticipant.isMicrophoneEnabled; await room.localParticipant.setMicrophoneEnabled(!on); $("#btnMic").textContent="Mic: "+(on?"off":"on"); };
   $("#btnCam").onclick=async()=>{
@@ -209,12 +355,24 @@
     if(!confirm("The face layer sends your camera video to the AI model for this demo. Use only your own face. Turn on?")) return;
     const pub=await room.localParticipant.setCameraEnabled(true);
     if(pub&&pub.videoTrack){ pub.videoTrack.attach($("#cam")); $("#cam").style.display="block"; }
-    $("#btnCam").textContent="Camera: on"; $("#chip-face").className="chip on"; $("#chip-face").textContent="listening";
+    $("#btnCam").textContent="Camera: on"; $("#chip-face").className="chip ok live"; $("#chip-face").textContent="listening";
   };
-  async function sendMsg(){ const t=$("#msg").value.trim(); if(!t||!room) return; $("#msg").value=""; addChat("You",t); await room.localParticipant.sendText(t,{topic:"lk.chat"}); }
+  async function sendText(t){ if(!t||!room) return; addChat("You",t); await room.localParticipant.sendText(t,{topic:"lk.chat"}); }
+  async function sendMsg(){ const t=$("#msg").value.trim(); if(!t) return; $("#msg").value=""; await sendText(t); }
   $("#btnSend").onclick=sendMsg; $("#msg").addEventListener("keydown",e=>{ if(e.key==="Enter") sendMsg(); });
 
-  render();
+  /* ---------- demo helpers ---------- */
+  $("#btnRun").onclick=()=>{ state.payee="Sunrise Trading Co."; state.amount="450000"; if(state.screen==="login") state.did.login=true; state.screen="pay"; render(); };
+  $("#btnReset").onclick=()=>{
+    state.screen="login"; state.pin=""; state.pinErr=false; state.payee=""; state.amount=""; state.sources.clear(); state.level="green"; state.why="No signals yet."; state.did={};
+    $("#meter").style.left="8%"; $("#levelName").textContent="Risk: green"; $("#levelWhy").textContent="No signals yet."; $("#log").innerHTML=""; $("#chat").innerHTML="";
+    ["voice","text"].forEach(k=>{ if(state.on){ const c=$("#chip-"+k); c.className="chip ok live"; c.textContent="listening"; } });
+    if(state.on) state.did.login=false;
+    render(); updateCaption();
+  };
+
+  setInterval(()=>{ const f=$("#statusBar span"); if(f) f.textContent=clock(); },20000);
+  render(); updateCaption();
 })();
 </script>
 </body>
